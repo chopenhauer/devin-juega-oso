@@ -492,6 +492,7 @@ const { timeFor } = Engine;
     q('whereOnline').setAttribute('aria-pressed', String(mode === 'online'));
     q('whereTogether').setAttribute('aria-pressed', String(mode !== 'online'));
     if (mode !== 'online' && (online || invite) && game.classList.contains('hidden')) leaveOnline();
+    else if (game.classList.contains('hidden')) renderLobby();
     press(q('modeSolo'), mode === 'solo');
     press(q('modeFour'), mode === 'four');
     const sizeSelect = q('sizeSelect');

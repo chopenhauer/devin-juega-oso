@@ -321,3 +321,20 @@ test('/reto keeps the streak in view before playing and shows the new reto when 
     '🔥 Llevas 4 días seguidos. ¡Juega hoy para no perder la racha!',
   );
 });
+
+test('/reto starts the game even when the last saved mode was online', async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'oso.prefs.v1',
+      JSON.stringify({ seenIntro: true, mode: 'online', names: ['Papá'], avatars: ['🦊'], size: 6 }),
+    ),
+  );
+  await page.goto('/reto');
+  await expect(page.locator('#setupScreen')).toHaveAttribute('data-step', 'daily');
+  await page.click('#dailyPlay');
+  await expect(page.locator('#gameScreen')).toBeVisible();
+  await expect(page.locator('#name1')).toHaveText('Papá');
+  await expect(page.locator('#name2')).toHaveText('Máquina');
+  expect((await letters(page)).split(',').filter(Boolean)).toHaveLength(4);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('oso.prefs.v1')).mode)).toBe('solo');
+});

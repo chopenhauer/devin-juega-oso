@@ -27,6 +27,17 @@ Las versiones hasta la 1.8.2 se reconstruyeron a partir del historial de `main`.
 - **Equipos con 4 jugadores** (idea, versión mayor): elegir entre cada uno por su cuenta o 2 contra 2, con
   nombre de equipo opcional («Equipo 1» contra «Equipo 2» por defecto).
 
+## [4.9.3] - 2026-12-11
+
+**🗓️ «Jugar el reto» vuelve a arrancar aunque la última partida fuera en línea**
+
+- **Arreglo en `/reto`:** al cambiar de modo en `setGameMode`, ahora se vuelve a sincronizar el estado
+  de la sala (`renderLobby()`). Antes, si la última partida guardada en el dispositivo había sido en
+  línea (`mode: "online"`), entrar en `/reto` dejaba deshabilitado `#startGame` y pulsar «Jugar el
+  reto →» no hacía nada.
+- **Prueba:** nuevo test E2E en `tests/e2e/daily.spec.js` que abre `/reto` con `oso.prefs.v1` en
+  `mode: "online"` y comprueba que la partida arranca al primer toque.
+
 ## [4.9.2] - 2026-11-04
 
 **📐 La tarjeta del inicio ya no se esconde bajo los botones ni bajo el pie**
